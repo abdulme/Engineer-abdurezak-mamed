@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://abdulme.github.io/Engineer-abdurezak-mamed/</loc>
     <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/02-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/03-3d-render-of-the-city.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/04-3d-render-of-city-mall.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/05-3d-render-of-city-mall.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/06-timber-column-forms-and-reinforcement.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/07-slab-reinforcement-mesh-with-services.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/08-column-starter-bars-rising-through.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/09-3d-render-at-dusk-of.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/10-daytime-3d-render-of-the.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/11-column-starter-bars-and-a.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/12-numbered-circular-steel-column-forms.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/13-footing-pad-reinforcement-mat-with.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/14-second-footing-pad-reinforcement-mat.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/15-structural-plan-at-1100-of.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/16-punching-shear-detail-a-2000.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/17-site-plan-at-1100-showing.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/18-architectural-drawing-sheet-at-150.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/19-spreadsheet-of-column-reinforcement-showing.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/20-abstract-of-quantities-for-site.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/21-autocad-drawings-of-the-wolkite.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/22-3d-view-of-the-etabs.webp</image:loc></image:image>
+    <image:image><image:loc>https://abdulme.github.io/Engineer-abdurezak-mamed/images/og-card.jpg</image:loc></image:image>
   </url>
 </urlset>

@@ -228,11 +228,48 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.6rem)}
 /* calculator */
 #calculator{--s:var(--c4)}
 #calculator .stats b{font-size:clamp(1.6rem,6.5vw,2.3rem);overflow-wrap:anywhere}
-.calc{display:grid;gap:.9rem;margin:1rem 0;padding:1.1rem 1.2rem;background:var(--surface);border:2px solid var(--ink);border-radius:3px}
-.calc label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
-.calc input,.calc select{width:100%;font:500 1.1rem var(--body);padding:.55rem .6rem;background:var(--bg);color:var(--ink);border:1px solid var(--hi);border-radius:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#calculator h3{margin-top:2.5rem}
+#calculator h2+h3{margin-top:0}
+#calculator .stats+.stats{margin-top:1rem}
+.stats.two{grid-template-columns:repeat(2,1fr)}
+.stats.three>div:last-child{grid-column:1/-1}
+@media (min-width:700px){.stats.three{grid-template-columns:repeat(3,1fr)}.stats.three>div:last-child{grid-column:auto}}
+.calc2{margin:1rem 0 1.25rem;background:var(--surface);border:2px solid var(--ink);border-radius:3px}
+.bt-wrap{overflow-x:auto}
+.bt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.bt th,.bt td{padding:.35rem .55rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+.bt thead th{background:var(--bg);font-weight:600;font-size:.88rem;line-height:1.2;vertical-align:bottom}
+.bt th:first-child,.bt td:first-child{text-align:left;padding-left:1rem}
+.bt tbody th{font-weight:600}
+.bt td:last-child,.bt th:last-child{padding-right:1rem}
+.bt td.w{white-space:nowrap}
+.bt tbody tr.on{background:color-mix(in srgb,var(--c4) 9%,transparent)}
+.bt tfoot th,.bt tfoot td{background:var(--bg);font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.bt input,.rates input,.el input,.el select,.mix input,.mix select{font:500 1.05rem var(--body);padding:.4rem .5rem;background:var(--bg);color:var(--ink);border:1px solid var(--hi);border-radius:3px}
+.bt input{width:5.2rem;text-align:right}
+.rates{display:grid;gap:.9rem;padding:1.1rem 1.2rem;border-top:2px solid var(--ink)}
+.rates label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+.rates input{width:100%;font-size:1.1rem;padding:.55rem .6rem}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;padding:.8rem 1.2rem;border-top:1px solid var(--line)}
+.tools button{font:600 .95rem var(--body);padding:.45rem .85rem;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:3px;cursor:pointer}
+.bt input:focus-visible,.rates input:focus-visible,.tools button:focus-visible,.el input:focus-visible,.el select:focus-visible,.el button:focus-visible,.mix input:focus-visible,.mix select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (min-width:700px){.rates{grid-template-columns:repeat(2,1fr)}}
+.el{padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.el-top{display:flex;gap:.6rem;align-items:center;margin-bottom:.55rem}
+.el-top select{flex:1;min-width:0;font-weight:600;padding:.4rem .5rem}
+.el-top button{flex:none;font:600 .88rem var(--body);padding:.4rem .7rem;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:3px;cursor:pointer}
+.el-top button:disabled,.tools button:disabled{opacity:.4;cursor:default}
+.el-dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.el-dims label{display:grid;gap:.2rem;font-weight:600;font-size:.82rem;line-height:1.2}
+.el-dims input{width:100%;min-width:0;padding:.4rem .4rem;text-align:right}
+.el-vol{margin:.5rem 0 0;font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.el-vol b{color:var(--ink);font-weight:600}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;padding:1.1rem 1.2rem;border-top:2px solid var(--ink)}
+.mix label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem;min-width:0}
+.mix .wide{grid-column:1/-1}
+.mix input,.mix select{width:100%;font-size:1.1rem;padding:.55rem .6rem}
 .note{font-size:.92rem;color:var(--muted);margin-top:.7rem}
-@media (min-width:700px){.calc{grid-template-columns:repeat(3,1fr)}}
 /* image viewer */
 figure img{cursor:zoom-in}
 #lb:not([hidden]){display:flex;flex-direction:column}
@@ -613,22 +650,59 @@ try{var n=navigator,c=n.connection;if(innerWidth<=700||n.hardwareConcurrency<=4|
   <p class="note">The sample uses illustrative figures and no client names.</p>
 </section>
 <section id="calculator">
-  <h2>Try it: rebar calculator</h2>
-  <p>The same unit weight my bar schedules use: d² ÷ 162 kg per metre. Add a lap length and a wastage allowance, then change the numbers to see the result.</p>
-  <form class="calc" onsubmit="return false">
-    <label>Bar diameter (mm)<select id="cd"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option selected>16</option><option>20</option><option>24</option><option>25</option><option>32</option></select></label>
-    <label>Cutting length of one bar (m)<input id="cl" type="number" inputmode="decimal" min="0.1" step="any" value="4.8"></label>
-    <label>Number of bars<input id="cn" type="number" inputmode="numeric" min="1" step="1" value="72"></label>
-    <label>Lap length per bar (mm)<input id="cp" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-    <label>Wastage (%)<input id="cw" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
-  </form>
-  <div class="stats" aria-live="polite">
-    <div><b id="o-len">–</b><span>total length, with laps and wastage</span></div>
-    <div><b id="o-kg">–</b><span>total weight</span></div>
-    <div><b id="o-tot">–</b><span>12 m bars by total length, if every offcut is reused</span></div>
-    <div><b id="o-cut">–</b><span>12 m bars if offcuts are not reused</span></div>
+  <h2>Try it: site calculators</h2>
+  <h3>Rebar weight and cost</h3>
+  <p>Enter how many 12 m bars (berga) you have for each diameter, from 6 mm to 32 mm, to get the total weight. Then add the bender's rate and the market price per kg to see what the bending work and the steel cost. Unit weight is d² ÷ 162 kg per metre, the same as my bar schedules.</p>
+  <div class="calc2">
+    <div class="bt-wrap">
+      <table class="bt">
+        <caption class="vh">Number of 12 m bars for each bar diameter</caption>
+        <thead><tr><th scope="col">Diameter (mm)</th><th scope="col">kg per 12 m bar</th><th scope="col">Number of bars</th><th scope="col">Weight (kg)</th></tr></thead>
+        <tbody id="bt-body"></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total</th><td id="bt-n">0</td><td id="bt-kg">0.00</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="rates">
+      <label>Bar bender labour rate (birr per kg)<input id="rb" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+      <label>Rebar market price (birr per kg)<input id="rp" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+    </div>
+    <div class="tools"><button type="button" id="bt-ex">Fill an example</button><button type="button" id="bt-clr">Clear all</button></div>
   </div>
-  <p class="note" id="o-note">Laps are added to every bar, then wastage on top.</p>
+  <div class="stats three" aria-live="polite">
+    <div><b id="t-n">–</b><span>12 m bars (berga) in total</span></div>
+    <div><b id="t-kg">–</b><span>total weight</span></div>
+    <div><b id="t-ton">–</b><span>total weight in tons</span></div>
+  </div>
+  <div class="stats three" aria-live="polite">
+    <div><b id="t-bend">–</b><span>payment to the bar benders</span></div>
+    <div><b id="t-buy">–</b><span>price to buy the bars</span></div>
+    <div><b id="t-all">–</b><span>buying and bending together</span></div>
+  </div>
+  <p class="note" id="bt-note">Bender payment is the total weight times the labour rate. Purchase price is the total weight times the market price.</p>
+
+  <h3>Concrete materials for frame elements</h3>
+  <p>Enter the size of each frame element in metres. Then set the mix ratio and the dry-to-wet volume factor to get the cement, sand and aggregate to order. For a column the depth is its height, and for a slab it is the thickness.</p>
+  <div class="calc2">
+    <div id="el-list"></div>
+    <div class="tools"><button type="button" id="el-add">Add element</button><button type="button" id="el-ex">Fill an example</button><button type="button" id="el-clr">Clear sizes</button></div>
+    <div class="mix">
+      <label class="wide">Common mixes (cement : sand : aggregate)<select id="mx-pre"><option value="1,1,2">1 : 1 : 2</option><option value="1,1.5,3">1 : 1.5 : 3</option><option value="1,2,4" selected>1 : 2 : 4</option><option value="1,3,6">1 : 3 : 6</option><option value="custom">Custom</option></select></label>
+      <label>Cement parts<input id="mx-c" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+      <label>Sand parts<input id="mx-s" type="number" inputmode="decimal" min="0" step="any" value="2"></label>
+      <label>Aggregate parts<input id="mx-a" type="number" inputmode="decimal" min="0" step="any" value="4"></label>
+      <label class="wide">Dry-to-wet volume factor (1.54 means 54% more)<input id="mx-f" type="number" inputmode="decimal" min="0" step="any" value="1.54"></label>
+    </div>
+  </div>
+  <div class="stats two" aria-live="polite">
+    <div><b id="m-wet">–</b><span>concrete volume, wet</span></div>
+    <div><b id="m-dry">–</b><span id="m-drylab">dry volume of the materials</span></div>
+  </div>
+  <div class="stats three" aria-live="polite">
+    <div><b id="m-cem">–</b><span id="m-cems">cement, in 50 kg bags</span></div>
+    <div><b id="m-snd">–</b><span>sand</span></div>
+    <div><b id="m-agg">–</b><span>aggregate</span></div>
+  </div>
+  <p class="note" id="m-note">Dry volume is the wet volume times the factor, shared out by the mix parts. Cement is taken as 1,440 kg per m³, which is 28.8 bags of 50 kg.</p>
 </section>
 <section id="quote">
   <h2>Request a quote</h2>
@@ -841,22 +915,130 @@ if('IntersectionObserver' in window&&!still.matches){
   document.querySelectorAll('main>section:not(#calculator) .stats b').forEach(function(b){num.observe(b);});
 }
 
-/* ---------- rebar calculator ---------- */
-var cd=document.getElementById('cd'),cl=document.getElementById('cl'),cn=document.getElementById('cn'),cp=document.getElementById('cp'),cw=document.getElementById('cw');
-function out(id,v){document.getElementById(id).textContent=v;}
-function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function calc(){
-  var d=+cd.value,L=parseFloat(cl.value),n=Number(cn.value),p=parseFloat(cp.value),w=parseFloat(cw.value);
-  p=p>0?p:0;w=w>0?Math.min(w,100):0;
-  if(!(L>0)||!(n>=1)||n%1!==0){['o-len','o-kg','o-tot','o-cut'].forEach(function(i){out(i,'–');});out('o-note','Enter a length above 0 and a whole number of bars.');return;}
-  var piece=(L+p/1000)*(1+w/100),len=piece*n,kg=len*d*d/162,note='Includes '+(p?p+' mm of lap on every bar':'no laps')+' and '+(w?w+'% wastage':'no wastage')+'.';
-  out('o-len',fmt(len)+' m');out('o-kg',fmt(kg)+' kg');out('o-tot',String(Math.ceil(len/12-1e-9)));
-  if(piece>12){out('o-cut','–');note='A bar longer than 12 m needs a lap, which this calculator does not split for you.';}
-  else out('o-cut',String(Math.ceil(n/Math.floor(12/piece+1e-9))));
-  out('o-note',note);
+/* ---------- 12 m bar (berga) calculator ---------- */
+(function(){
+var DIA=[6,8,10,12,14,16,18,20,22,24,25,28,30,32],LEN=12,body=document.getElementById('bt-body');
+if(!body)return;
+var rb=document.getElementById('rb'),rp=document.getElementById('rp'),rows=[];
+function fm(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function qty(el){var v=parseFloat(el.value);return v>0?v:0;}
+function rate(el){var v=parseFloat(el.value);return el.value.trim()!==''&&isFinite(v)&&v>=0?v:null;}
+DIA.forEach(function(d){
+  var per=d*d/162*LEN,tr=document.createElement('tr'),inp;
+  tr.innerHTML='<th scope="row">'+d+'</th><td>'+fm(per)+'</td><td><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Number of 12 m bars, '+d+' mm diameter"></td><td class="w">–</td>';
+  inp=tr.querySelector('input');
+  body.appendChild(tr);
+  rows.push({tr:tr,inp:inp,per:per,w:tr.querySelector('.w')});
+});
+function set(id,v){document.getElementById(id).textContent=v;}
+function run(){
+  var n=0,kg=0,b=rate(rb),m=rate(rp);
+  rows.forEach(function(r){
+    var q=qty(r.inp),w=q*r.per;
+    n+=q;kg+=w;
+    r.w.textContent=q?fm(w):'–';
+    r.tr.classList.toggle('on',q>0);
+  });
+  set('bt-n',String(+n.toFixed(2)));set('bt-kg',fm(kg));
+  if(!(kg>0)){
+    ['t-n','t-kg','t-ton','t-bend','t-buy','t-all'].forEach(function(i){set(i,'–');});
+    set('bt-note','Enter the number of 12 m bars for at least one diameter.');
+    return;
+  }
+  set('t-n',String(+n.toFixed(2)));set('t-kg',fm(kg)+' kg');set('t-ton',(kg/1000).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})+' t');
+  set('t-bend',b===null?'–':fm(kg*b)+' birr');
+  set('t-buy',m===null?'–':fm(kg*m)+' birr');
+  set('t-all',(b===null||m===null)?'–':fm(kg*(b+m))+' birr');
+  set('bt-note',(b===null||m===null)?'Add the bender labour rate and the market price per kg to see the payments.':'Bender payment is the total weight times the labour rate. Purchase price is the total weight times the market price. Weights are nominal, so check them against the delivery tally.');
 }
-[cd,cl,cn,cp,cw].forEach(function(el){el.addEventListener('input',calc);});
-calc();
+body.addEventListener('input',run);
+[rb,rp].forEach(function(el){el.addEventListener('input',run);});
+document.getElementById('bt-ex').addEventListener('click',function(){
+  var ex={8:60,10:100,12:150,16:80,20:40};
+  rows.forEach(function(r,i){r.inp.value=ex[DIA[i]]||'';});
+  rb.value='10';rp.value='120';run();
+  set('bt-note','Example with illustrative numbers. Replace the rates with your own.');
+});
+document.getElementById('bt-clr').addEventListener('click',function(){
+  rows.forEach(function(r){r.inp.value='';});rb.value='';rp.value='';run();
+});
+run();
+})();
+
+/* ---------- concrete materials calculator ---------- */
+(function(){
+var list=document.getElementById('el-list');
+if(!list)return;
+var TYPES=['Footing pad','Neck column','Column','Ground beam','Beam','Slab','Staircase','Lintel','Shear wall','Other'],
+  START=['Footing pad','Column','Beam','Slab'],CEM=1440,BAG=50,rows=[],
+  pre=document.getElementById('mx-pre'),mc=document.getElementById('mx-c'),ms=document.getElementById('mx-s'),ma=document.getElementById('mx-a'),mf=document.getElementById('mx-f'),
+  addB=document.getElementById('el-add');
+function fm(v,d){d=d==null?2:d;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pos(el){var v=parseFloat(el.value);return v>0?v:0;}
+function put(id,v){document.getElementById(id).textContent=v;}
+function field(lab,ph){return '<label>'+lab+'<input type="number" inputmode="decimal" min="0" step="any" placeholder="'+ph+'"></label>';}
+function number(){return '<label>Number<input type="number" inputmode="numeric" min="1" step="1" placeholder="1"></label>';}
+function add(type){
+  var el=document.createElement('div'),r;
+  el.className='el';el.setAttribute('role','group');
+  el.innerHTML='<div class="el-top"><select aria-label="Element type">'+TYPES.map(function(t){return '<option'+(t===type?' selected':'')+'>'+t+'</option>';}).join('')+'</select><button type="button" class="rm">Remove</button></div>'
+    +'<div class="el-dims">'+field('Length (m)','0')+field('Width (m)','0')+field('Depth (m)','0')+number()+'</div>'
+    +'<p class="el-vol">Volume: <b>–</b></p>';
+  list.appendChild(el);
+  r={el:el,sel:el.querySelector('select'),inp:[].slice.call(el.querySelectorAll('input')),vol:el.querySelector('.el-vol b'),rm:el.querySelector('.rm')};
+  r.rm.addEventListener('click',function(){
+    if(rows.length<2)return;
+    rows.splice(rows.indexOf(r),1);list.removeChild(el);run();
+  });
+  rows.push(r);
+  return r;
+}
+function ratio(){
+  var c=parseFloat(mc.value),s=parseFloat(ms.value),a=parseFloat(ma.value),k=[c,s,a].join(','),i,hit='custom';
+  for(i=0;i<pre.options.length;i++){if(pre.options[i].value===k)hit=k;}
+  pre.value=hit;
+}
+function run(){
+  var wet=0,c=parseFloat(mc.value),s=parseFloat(ms.value),a=parseFloat(ma.value),f=parseFloat(mf.value);
+  rows.forEach(function(r,i){
+    var L=pos(r.inp[0]),W=pos(r.inp[1]),D=pos(r.inp[2]),raw=r.inp[3].value.trim(),N=raw===''?1:parseFloat(raw),ok=L>0&&W>0&&D>0&&N>0,v=ok?L*W*D*N:0;
+    wet+=v;r.vol.textContent=ok?fm(v)+' m³':'–';r.el.setAttribute('aria-label','Element '+(i+1));r.rm.disabled=rows.length<2;
+  });
+  s=s>0?s:0;a=a>0?a:0;
+  ['m-wet','m-dry','m-cem','m-snd','m-agg'].forEach(function(i){put(i,'–');});
+  put('m-cems','cement, in 50 kg bags');put('m-drylab','dry volume of the materials');
+  if(!(wet>0)){put('m-note','Enter the length, width and depth of at least one element.');return;}
+  put('m-wet',fm(wet)+' m³');
+  if(!(c>0)){put('m-note','Enter a cement part above 0 in the mix ratio, such as 1.');return;}
+  if(!(f>0)){put('m-note','Enter a dry-to-wet volume factor above 0, such as 1.54.');return;}
+  var dry=wet*f,sum=c+s+a,kg=dry*c/sum*CEM;
+  put('m-dry',fm(dry)+' m³');put('m-drylab','dry volume, wet × '+f);
+  put('m-cem',String(Math.ceil(kg/BAG-1e-9))+' bags');put('m-cems','of 50 kg, '+fm(kg,0)+' kg needed');
+  put('m-snd',fm(dry*s/sum)+' m³');put('m-agg',fm(dry*a/sum)+' m³');
+  put('m-note','Dry volume is the wet volume times '+f+', shared out by the mix parts '+c+' : '+s+' : '+a+'. Cement is taken as 1,440 kg per m³, which is 28.8 bags of 50 kg.');
+}
+START.forEach(add);
+list.addEventListener('input',run);list.addEventListener('change',run);
+[mc,ms,ma].forEach(function(el){el.addEventListener('input',function(){ratio();run();});});
+mf.addEventListener('input',run);
+pre.addEventListener('change',function(){
+  if(pre.value==='custom')return;
+  var p=pre.value.split(',');mc.value=p[0];ms.value=p[1];ma.value=p[2];run();
+});
+addB.addEventListener('click',function(){
+  var r=add(rows.length?rows[rows.length-1].sel.value:'Column');run();r.inp[0].focus();
+});
+document.getElementById('el-ex').addEventListener('click',function(){
+  var ex=[['Footing pad',1.6,1.6,0.45,12],['Column',0.3,0.3,3,12],['Beam',4,0.2,0.4,16],['Slab',8,6,0.15,1]];
+  rows.slice().forEach(function(r){list.removeChild(r.el);});rows.length=0;
+  ex.forEach(function(e){var r=add(e[0]);for(var i=0;i<4;i++)r.inp[i].value=e[i+1];});
+  pre.value='1,2,4';mc.value='1';ms.value='2';ma.value='4';mf.value='1.54';run();
+});
+document.getElementById('el-clr').addEventListener('click',function(){
+  rows.forEach(function(r){r.inp.forEach(function(i){i.value='';});});run();
+});
+run();
+})();
 
 /* ---------- tap to enlarge ---------- */
 var lb=document.getElementById('lb'),big=lb.querySelector('img'),cap=lb.querySelector('p'),zb=document.getElementById('lbz'),cb=document.getElementById('lbx'),from=null;

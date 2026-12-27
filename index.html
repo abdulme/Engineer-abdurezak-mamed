@@ -39,15 +39,15 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap"></noscript>
 <style>
 :root{
-  --c1:#E8B04B;--c2:#176B87;--c3:#C2542F;--c4:#2B8446;--c5:#6F5BB3;--on-c2:#FFFFFF;--bg:#F4F7F9;--surface:#FFFFFF;--ink:#172D3B;--muted:#586A76;--line:#D8E1E7;--hi:#A5B5BF;--on-hi:#172D3B;
+  --c1:#8DBFCD;--c2:#176B87;--c3:#176B87;--c4:#3F8CA6;--c5:#0F4C61;--on-c2:#FFFFFF;--bg:#F4F7F9;--surface:#FFFFFF;--ink:#172D3B;--muted:#586A76;--line:#D8E1E7;--hi:#A5B5BF;--on-hi:#172D3B;
   --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme:light;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--c1:#F2C36D;--c2:#71C3D7;--c3:#F19176;--c4:#6FCF8A;--c5:#B3A2E8;--on-c2:#0B2230;--bg:#101C26;--surface:#192936;--ink:#EAF1F5;--muted:#B0BEC8;--line:#30424F;--hi:#718694;--on-hi:#EAF1F5;color-scheme:dark}
+  :root:not([data-theme="light"]){--c1:#3F7F92;--c2:#71C3D7;--c3:#71C3D7;--c4:#9AD6E4;--c5:#4E9DB2;--on-c2:#0B2230;--bg:#101C26;--surface:#192936;--ink:#EAF1F5;--muted:#B0BEC8;--line:#30424F;--hi:#718694;--on-hi:#EAF1F5;color-scheme:dark}
 }
-:root[data-theme="dark"]{--c1:#F2C36D;--c2:#71C3D7;--c3:#F19176;--c4:#6FCF8A;--c5:#B3A2E8;--on-c2:#0B2230;--bg:#101C26;--surface:#192936;--ink:#EAF1F5;--muted:#B0BEC8;--line:#30424F;--hi:#718694;--on-hi:#EAF1F5;color-scheme:dark}
+:root[data-theme="dark"]{--c1:#3F7F92;--c2:#71C3D7;--c3:#71C3D7;--c4:#9AD6E4;--c5:#4E9DB2;--on-c2:#0B2230;--bg:#101C26;--surface:#192936;--ink:#EAF1F5;--muted:#B0BEC8;--line:#30424F;--hi:#718694;--on-hi:#EAF1F5;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-text-size-adjust:100%}
@@ -66,7 +66,7 @@ section{padding:3rem 0 0}
 /* hero */
 .hero{padding:3.5rem 0 1rem}
 .hero .role{font:600 1.35rem/1.3 var(--head);margin:.9rem 0 1.1rem;color:var(--muted)}
-.name{display:inline;background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c2),var(--c4)) 0 92%/100% .22em no-repeat;animation:draw .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.name{display:inline;background:linear-gradient(var(--c2),var(--c2)) 0 92%/100% .22em no-repeat;animation:draw .9s .1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes draw{from{background-size:0 .22em}to{background-size:100% .22em}}
 .lede{font-size:1.2rem;max-width:60ch}
 .block{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--surface);margin:1.75rem 0 1.5rem}
@@ -186,7 +186,7 @@ ul.plain li{margin-bottom:.4rem;max-width:66ch}
 .skills li{padding:.15rem 0}
 .skills>div:nth-child(1){--k:var(--c2)}.skills>div:nth-child(2){--k:var(--c3)}.skills>div:nth-child(3){--k:var(--c4)}.skills>div:nth-child(4){--k:var(--c5)}
 
-footer{margin-top:3.5rem;background:var(--ink);color:var(--bg);padding:2.5rem 0;border-top:6px solid;border-image:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c2),var(--c4)) 1}
+footer{margin-top:3.5rem;background:var(--ink);color:var(--bg);padding:2.5rem 0;border-top:6px solid;border-image:linear-gradient(var(--c2),var(--c2)) 1}
 footer h2{margin-bottom:.6rem}
 footer a{color:var(--bg)}
 footer small{display:block;margin-top:1.5rem;opacity:.7}
@@ -205,7 +205,7 @@ footer small{display:block;margin-top:1.5rem;opacity:.7}
 @media print{.btn{display:none}footer{background:none;color:var(--ink)}footer a{color:var(--ink)}.name{animation:none}}
 /* interactive background */
 #bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(90% 55% at 100% 0%,rgba(23,107,135,.14),transparent 70%),radial-gradient(80% 50% at 0% 65%,rgba(232,176,75,.13),transparent 70%),radial-gradient(80% 45% at 90% 100%,rgba(43,132,70,.12),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-image:radial-gradient(90% 55% at 100% 0%,rgba(23,107,135,.14),transparent 70%),radial-gradient(80% 50% at 0% 65%,rgba(23,107,135,.13),transparent 70%),radial-gradient(80% 45% at 90% 100%,rgba(23,107,135,.12),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:100% 100%,100% 100%,100% 100%,112px 112px,112px 112px,28px 28px,28px 28px}
 :root{--grid:rgba(23,107,135,.065)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grid:rgba(113,195,215,.06)}}
@@ -219,7 +219,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.6rem)}
 .nav a{display:block;white-space:nowrap;padding:.4rem .65rem;font-weight:600;font-size:.95rem;text-decoration:none;border-radius:3px;color:var(--muted)}
 .nav a[aria-current="true"]{color:var(--on-c2);background:var(--c2)}
 .nav button{flex:none;font:600 .95rem var(--body);padding:.4rem .7rem;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:3px;cursor:pointer}
-.nav i{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c2),var(--c4))}
+.nav i{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(var(--c2),var(--c2))}
 /* animation */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
@@ -288,7 +288,7 @@ figure img{cursor:zoom-in}
 .hero .hero-copy>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*100ms + 150ms)}
 .hero .hero-copy>:nth-child(2){--d:1}.hero .hero-copy>:nth-child(3){--d:2}.hero .hero-copy>:nth-child(4){--d:3}.hero .hero-copy>:nth-child(5){--d:4}.hero .hero-copy>:nth-child(6){--d:5}
 .hero .hero-copy>p:nth-of-type(3)::before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-right:.55rem;border-radius:50%;background:var(--c4);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,132,70,.65)}70%,100%{box-shadow:0 0 0 .6rem rgba(43,132,70,0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(23,107,135,.65)}70%,100%{box-shadow:0 0 0 .6rem rgba(23,107,135,0)}}
 .btn.primary{position:relative;overflow:hidden}
 .btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 5s 1.5s infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
@@ -407,6 +407,14 @@ a.btn.ico:focus-visible{background:var(--b,var(--c2));border-color:var(--b,var(-
 .portrait::after{border-color:rgba(var(--h-ring),.55)}
 .portrait img{filter:drop-shadow(0 18px 26px var(--h-shadow)) drop-shadow(-5px 0 12px rgba(var(--h-glow),.3)) contrast(1.04) saturate(1.06)}
 @media (max-width:700px){.hero-scrim{background:linear-gradient(180deg,rgba(var(--h-wash),var(--h-m1)),rgba(var(--h-wash),var(--h-m2)))}}
+
+/* one accent colour and a cleaner menu */
+section,figure,.stats>div,.job,.wins li,.skills>div,.cad{--k:var(--c2)!important;--s:var(--c2)!important;--kt:var(--c2)!important}
+.nav{background:var(--surface);gap:.75rem;padding:.35rem 1rem}
+.nav a{border-radius:0;border-bottom:3px solid transparent}
+.nav a[aria-current="true"]{background:none;color:var(--ink);border-bottom-color:var(--c2)}
+.nav a.brand{flex:none;background:var(--c2);color:var(--on-c2);font-weight:700;border:0;border-radius:4px}
+.nav button{border:1px solid var(--line)}
 </style>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
 try{var n=navigator,c=n.connection;if(innerWidth<=700||n.hardwareConcurrency<=4||n.deviceMemory<=4||(c&&c.saveData))document.documentElement.classList.add("lite")}catch(e){}</script>
@@ -420,7 +428,8 @@ try{var n=navigator,c=n.connection;if(innerWidth<=700||n.hardwareConcurrency<=4|
 </defs></svg>
 <canvas id="bg" aria-hidden="true"></canvas>
 <nav class="nav" aria-label="Sections">
-<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#calculator">Try it</a></li><li><a href="#career">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="brand" href="#top" aria-label="Back to top">AM</a>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#calculator">Calculators</a></li><li><a href="#career">Experience</a></li><li><a href="#about">Education</a></li><li><a href="#contact">Contact</a></li></ul>
 <button type="button" id="theme">Dark</button>
 <i aria-hidden="true"></i>
 </nav>
@@ -428,16 +437,16 @@ try{var n=navigator,c=n.connection;if(innerWidth<=700||n.hardwareConcurrency<=4|
 <div class="hero-bg" aria-hidden="true"><div class="hero-depth"><img class="hero-photo" alt="" width="1672" height="941" src="images/01-hero.webp"><div class="hero-rays"></div><div class="hero-sun"></div></div><div class="hero-clouds"></div><canvas class="hero-dust"></canvas><div class="hero-scrim"></div><div class="hero-grid"></div></div>
 <div class="wrap hero-layout">
 <div class="hero-copy">
-  <h1><span class="name">Abdurezak Mamed Abdulbasit</span></h1>
-  <p class="role">Civil Engineer, Site Engineer at MFM.GC and freelance quantity estimator in Adama</p>
-  <p class="lede">I turn structural drawings into buildings that are checked, counted and built right. My work runs from daily site supervision to bar schedules, quantity take-offs and Excel tools that automate repetitive work.</p>
+  <h1>Checked, counted and built right.</h1>
+  <p class="role">Abdurezak Mamed Abdulbasit, civil engineer in Adama</p>
+  <p class="lede">I’m a Site Engineer at MFM.GC, supervising City Mall and a G+2 mosque. For freelance clients, I prepare quantity take-offs, bar schedules and BOQs from their drawings.</p>
   <div class="block" role="list">
     <div role="listitem"><small>Position</small><b>Site Engineer, since March 2026</b></div>
     <div role="listitem"><small>Based in</small><b>Adama, Ethiopia</b></div>
     <div role="listitem"><small>Degree</small><b>BSc Civil Engineering, Addis Ababa University</b></div>
     <div role="listitem"><small>Languages</small><b>Oromo, Amharic, English</b></div>
   </div>
-  <p><b>Available for any civil engineering related work.</b></p>
+  <p><b>Open to site engineering roles and freelance take-off work.</b></p>
   <div class="cta">
     <span class="social" role="group" aria-label="Contact me"><a class="btn ico primary" href="mailto:mamedabdurezak@gmail.com" aria-label="Email" title="Email" style="--b:#176B87"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a><a class="btn ico" href="https://wa.me/251703290403" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="--b:#128C4A"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a><a class="btn ico" href="https://t.me/abdurezakmamed" rel="noopener me" aria-label="Telegram" title="Telegram" style="--b:#1F7FB5"><svg aria-hidden="true" focusable="false"><use href="#i-tg"/></svg></a><a class="btn ico" href="https://github.com/abdulme" rel="noopener me" aria-label="GitHub" title="GitHub" style="--b:#24292F"><svg aria-hidden="true" focusable="false"><use href="#i-gh"/></svg></a></span>
     <a class="btn" href="#services">Freelance services</a><a class="btn" href="#career">Experience</a><a class="btn" href="cv.pdf" download="Abdurezak-Mamed-Abdulbasit-CV.pdf">Download CV</a>
